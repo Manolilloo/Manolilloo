@@ -1,4 +1,4 @@
-"""Genera la portada y el cierre del perfil. Una sola línea escribe «Manu» y dibuja sus cinco apps.
+"""Genera la portada, el café y el cierre del perfil. Una sola línea escribe «Manu» y dibuja sus cinco apps.
 
 python portada.py   (necesita letras.py de la skill repo-escaparate y la fuente Onest, de licencia OFL)
 """
@@ -92,4 +92,19 @@ assert fin < 1540, fin
 <clipPath id="c"><rect width="1600" height="220" rx="40"/></clipPath>
 <g clip-path="url(#c)"><rect width="1600" height="220" fill="{PAPEL}"/><path d="M-30 166H138" stroke="{TINTA}" stroke-width="21" stroke-linecap="round"/>
 <rect class="h" x="154" y="54" width="112" height="112" rx="26" fill="none" stroke="{BERMELLON}" stroke-width="13" stroke-linecap="round" stroke-dasharray="26 25.500"/><path fill="{TINTA}" d="{frase}"/></g></svg>
+""", encoding="utf-8")
+
+# El café: la línea se para a dibujar una taza.
+invita, fin = texto(fuente(ONEST, wght=800), "Invítame a un café", 76, x=372, y=137, separacion=-2.2)
+assert fin < 1180, fin
+donar, ancho = texto(fuente(ONEST, wght=800), "Donar", 58, x=0, y=0, separacion=-1.2)
+TAZA = "M-30 176H318M176 176C150 168 138 144 138 116V88H270V116C270 144 258 168 232 176"
+(SALIDA / "cafe.svg").write_text(f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 220" role="img" aria-label="Invítame a un café. Donar.">
+<title>Invítame a un café. Donar.</title><style>.v{{animation:sube 3.6s ease-in-out infinite}}.w{{animation-delay:.5s}}@keyframes sube{{0%,100%{{opacity:.9;transform:none}}50%{{opacity:.35;transform:translateY(-6px)}}}}@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>
+<clipPath id="c"><rect width="1600" height="220" rx="40"/></clipPath>
+<g clip-path="url(#c)"><rect width="1600" height="220" fill="{PAPEL}"/><path fill="{BERMELLON}" d="M138 88H270V116C270 144 258 168 232 176H176C150 168 138 144 138 116Z"/>
+<path fill="#fff" d="M204 154C184 141 180 131 180 124C180 111 197 108 204 119C211 108 228 111 228 124C228 131 224 141 204 154Z"/>
+<g fill="none" stroke="{TINTA}" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"><path d="{TAZA}"/><path d="M270 98H282A21 21 0 0 1 282 140H266" stroke-width="17"/></g>
+<g fill="none" stroke="{BERMELLON}" stroke-width="12" stroke-linecap="round"><path class="v" d="M182 60C172 50 192 40 182 28"/><path class="v w" d="M226 60C216 50 236 40 226 28"/></g>
+<path fill="{TINTA}" d="{invita}"/><rect x="{1520 - ancho - 96:.0f}" y="58" width="{ancho + 96:.0f}" height="104" rx="30" fill="{TINTA}"/><path fill="{PAPEL}" transform="translate({1520 - ancho - 48:.0f} 131)" d="{donar}"/></g></svg>
 """, encoding="utf-8")

@@ -16,6 +16,10 @@
 </tr>
 </table>
 
+<p><a href="https://ko-fi.com/manolilloo"><img src="docs/media/cafe.svg" alt="Invítame a un café: una taza con un corazón y el botón Donar" width="100%"></a></p>
+
+Si te gusta lo que hago, puedes [invitarme a un café en Ko-fi](https://ko-fi.com/manolilloo). ¡Gracias!
+
 Estudio 2º de DAM. Lo de clase va aparte: [interfaces con Flutter](https://github.com/Manolilloo/DEINT) y [acceso a datos con Java](https://github.com/Manolilloo/ACCESO_A_DATOS_26-27).
 
 <p><img src="docs/media/cierre.svg" alt="Un hueco vacío para otra app: La siguiente, cuando me falte otra." width="100%"></p>
