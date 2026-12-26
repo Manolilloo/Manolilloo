@@ -12,7 +12,7 @@
 <td width="50%" valign="top"><a href="https://github.com/Manolilloo/ACTUALISALO"><img src="docs/media/actualisalo.webp" alt="ACTUALISALO: Salo, un bichito uva, junto a la lista de programas por actualizar" width="100%"></a><br><br><b><a href="https://github.com/Manolilloo/ACTUALISALO">ACTUALISALO</a></b><br>Todas las actualizaciones de tu PC, en una sola lista y con un clic.<br><br><a href="https://github.com/Manolilloo/ACTUALISALO/releases/latest">Descargar para Windows</a></td>
 </tr>
 <tr>
-<td colspan="2" valign="top"><a href="https://github.com/Manolilloo/glaz-mpv"><img src="docs/media/glaz.webp" alt="Glaz: una cápsula de cristal aparece sobre un anime, coge el color de cada escena y salta el opening" width="100%"></a><br><br><b><a href="https://github.com/Manolilloo/glaz-mpv">Glaz</a></b><br>Una interfaz de cristal para ver anime en mpv. Coge el color de la escena y desaparece cuando no la necesitas.<br><br><a href="https://github.com/Manolilloo/glaz-mpv/archive/refs/heads/main.zip">Descargar para Windows</a></td>
+<td colspan="2" valign="top"><a href="https://github.com/Manolilloo/glaz-mpv"><img src="docs/media/glaz.webp" alt="Glaz: una cápsula de cristal aparece sobre un anime, coge el color de cada escena y salta el opening" width="100%"></a><br><br><b><a href="https://github.com/Manolilloo/glaz-mpv">Glaz</a></b><br>Una interfaz de cristal para ver anime en mpv. Coge el color de la escena y desaparece cuando no la necesitas.<br><br><a href="https://github.com/Manolilloo/glaz-mpv/releases/latest/download/glaz-mpv.zip">Descargar para Windows</a></td>
 </tr>
 </table>
 
