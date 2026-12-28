@@ -1,4 +1,4 @@
-"""Prepara las cinco tarjetas del perfil con los clips reales de cada proyecto.  python tarjetas.py nombre"""
+"""Prepara las seis tarjetas del perfil con los clips reales de cada proyecto.  python tarjetas.py nombre"""
 import sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageSequence
@@ -8,11 +8,10 @@ F = {"aurion": (C / "Aurion/docs/media/youtube.webp", "corta", "#c8161d"),
      "framelay": (C / "Proyectos/hw-overlay/docs/img/overlay.webp", "corta", "#08090b"),
      "moni": (C / "Proyectos/mi-pc/docs/demo.webp", "entera", "#FF5A36"),
      "actualisalo": (C / "Proyectos/ACTUALISALO/docs/imagenes/portada-oscuro.webp", "izquierda", "#110b2b"),
-     "glaz": (C / "Proyectos/glaz-mpv/docs/media/glaz.webp", "ancha", "#0b0b14")}
+     "glaz": (C / "Proyectos/glaz-mpv/docs/media/glaz.webp", "corta", "#0b0b14"),
+     "fastify": (C / "Proyectos/reproductor-musical/docs/media/letra.webp", "corta", "#12091c")}
 nombre = sys.argv[1]
 ruta, modo, fondo = F[nombre]
-if modo == "ancha":  # ocupa las dos columnas; la interfaz esta abajo
-    W, H = 860, 350
 masc = Image.new("L", (W * 4, H * 4), 0)
 ImageDraw.Draw(masc).rounded_rectangle((0, 0, W * 4 - 1, H * 4 - 1), 72, fill=255)
 masc = masc.resize((W, H), Image.LANCZOS)
@@ -24,8 +23,6 @@ def tarjeta(im):
     im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
     o = Image.new("RGBA", (W, H), fondo)
     x = 0 if modo == "izquierda" else (W - im.width) // 2
-    if modo == "ancha":
-        im = im.crop((0, im.height - H, W, im.height))
     o.alpha_composite(im.crop((max(0, -x), 0, max(0, -x) + min(W, im.width), min(H, im.height))), (max(0, x), max(0, (H - im.height) // 2)))
     o.putalpha(masc)
     return o

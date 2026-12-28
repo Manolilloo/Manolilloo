@@ -1,4 +1,4 @@
-"""Genera la portada, el café y el cierre del perfil. Una sola línea escribe «Manu» y dibuja sus cinco apps.
+"""Genera la portada, el café y el cierre del perfil. Una sola línea escribe «Manu» y dibuja sus seis apps.
 
 python portada.py   (necesita letras.py de la skill repo-escaparate y la fuente Onest, de licencia OFL)
 """
@@ -23,13 +23,17 @@ NOMBRE = (
     "C578 288 604 224 642 224C682 224 676 282 676 320C676 356 706 358 724 330C740 306 748 262 754 224"
     "C748 270 742 310 754 332C770 364 816 354 830 308C838 282 840 252 842 224C840 268 836 316 846 336C854 352 872 350 890 350"
 )
-# Aurion: la capucha. Framelay: el pulso. Moni: la pantalla. ACTUALISALO: Salo. Glaz: el play de cristal.
+# Aurion: la capucha. Framelay: el pulso. Moni: la pantalla. ACTUALISALO: Salo. Glaz: el play de cristal. Fastify: la F con forma de ola de su icono.
 AURION = "C912 350 908 330 914 306C924 262 950 214 976 184C988 170 1002 170 1014 184C1040 214 1066 262 1076 306C1082 330 1078 350 1100 350"
 FRAMELAY = "L1122 350L1138 374L1172 214L1202 396L1226 326L1238 350L1262 350"
 MONI = "L1310 350L1310 318L1284 318C1272 318 1264 310 1264 298L1264 216C1264 204 1272 196 1284 196L1378 196C1390 196 1398 204 1398 216L1398 298C1398 310 1390 318 1378 318L1352 318L1352 350L1408 350"
 SALO = "C1428 350 1418 330 1418 304C1418 254 1446 212 1484 212C1522 212 1550 254 1550 304C1550 330 1540 350 1560 350"
 PLAY = "L1612 350L1612 204C1612 184 1628 176 1645 186L1745 249C1762 260 1762 280 1745 291L1652 345C1640 351 1626 350 1612 350"
-GLAZ = PLAY + "L1900 350"
+GLAZ = PLAY + "L1740 350"
+OLA = ("170 846L268 396C296 268 384 200 506 200C618 200 690 248 786 248C834 248 872 236 902 218C892 320 822 384 722 384C628 384 584 348 506 348"
+       "C446 348 414 386 412 424C410 462 438 490 484 490C584 490 646 534 740 534C784 534 818 524 846 506C836 604 768 664 674 664"
+       "C584 664 538 632 462 632C402 632 368 664 356 718L327 846")
+ANCHO = 2030
 
 
 def mueve(d, dx=0, ex=1, ey=1, base=350):
@@ -37,17 +41,20 @@ def mueve(d, dx=0, ex=1, ey=1, base=350):
     return re.sub(r"(-?[\d.]+) (-?[\d.]+)", par, d)
 
 
+FASTIFY = mueve(OLA, dx=1702, ex=.29, ey=.29, base=846)
+FASTIFY = re.sub(r"(-?[\d.]+) (-?[\d.]+)", lambda m: f"{m[1]} {float(m[2]) - 496:.1f}", FASTIFY)
+
 # Cuánto se corre cada pieza para que respiren
 DA, DF, DM, DS = -112, -100, -62, -48
-LINEA = mueve(NOMBRE, ex=.845, ey=.93) + mueve(AURION, DA) + mueve(FRAMELAY, DF) + mueve(MONI, DM) + mueve(SALO, DS) + mueve(GLAZ, DS)
+LINEA = mueve(NOMBRE, ex=.845, ey=.93) + mueve(AURION, DA) + mueve(FRAMELAY, DF) + mueve(MONI, DM) + mueve(SALO, DS) + mueve(GLAZ, DS) + "L" + FASTIFY + f"L{ANCHO + 100} 350"
 
-lema, fin = texto(fuente(ONEST, wght=800), "Hago las apps que me faltan.", 76, x=92, y=494, separacion=-2.2)
+lema, fin = texto(fuente(ONEST, wght=800), "Hago las apps que me faltan.", 84, x=92, y=498, separacion=-2.4)
 assert fin < 1500, fin
 
 CSS = """
 .l{fill:none;stroke:%s;stroke-width:21;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;animation:traza 3s .15s cubic-bezier(.45,.05,.3,1) both}
 .p{transform-box:fill-box;transform-origin:50%% 100%%;animation:sale .55s cubic-bezier(.2,1.5,.4,1) both}
-.a{animation-delay:1.75s}.f{animation-delay:2s}.m{animation-delay:2.3s}.s{animation-delay:2.6s}.g{animation-delay:2.85s}.t{animation:sube .7s 1.1s cubic-bezier(.16,1,.3,1) both}
+.a{animation-delay:1.75s}.f{animation-delay:2s}.m{animation-delay:2.3s}.s{animation-delay:2.6s}.g{animation-delay:2.75s}.y{animation-delay:2.95s}.t{animation:sube .7s 1.1s cubic-bezier(.16,1,.3,1) both}
 .o{transform-box:fill-box;transform-origin:50%% 50%%;animation:mira 5.5s 4s infinite}.o2{animation-delay:5.2s}.o3{animation-delay:6.1s}
 .q{transform-box:fill-box;transform-origin:50%% 100%%;animation:bota 4.4s 4.6s infinite}
 .b{animation:brilla 5s 4.2s cubic-bezier(.45,0,.2,1) infinite both}
@@ -68,6 +75,7 @@ MANCHAS = f"""
 <g transform="translate({DS})" clip-path="url(#v)"><g class="p g"><path fill="{CIELO}" d="M1600 170H1770V360H1600Z"/>
 <path fill="#fff" d="M1600 330C1606 306 1628 300 1640 312C1644 280 1684 274 1694 300C1712 290 1730 302 1730 320V360H1600Z"/></g>
 <path class="b" fill="#fff" fill-opacity=".5" d="M1640 170H1676L1616 360H1580Z"/></g>
+<path class="p y" fill="url(#w)" d="M{FASTIFY}Z"/>
 """
 DETALLES = f"""
 <g transform="translate({DA})"><g class="p a"><path fill="{TINTA}" d="M938 310C944 278 966 248 995 236C1024 248 1046 278 1052 310C1016 322 974 322 938 310Z"/>
@@ -78,10 +86,10 @@ DETALLES = f"""
 <path d="M1472 312Q1484 324 1496 312" fill="none" stroke="{TINTA}" stroke-width="8" stroke-linecap="round"/></g></g>
 """
 
-(SALIDA / "portada.svg").write_text(f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 580" role="img" aria-label="Manu. Hago las apps que me faltan.">
+(SALIDA / "portada.svg").write_text(f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {ANCHO} 580" role="img" aria-label="Manu. Hago las apps que me faltan.">
 <title>Manu. Hago las apps que me faltan.</title><style>{CSS}</style>
-<clipPath id="c"><rect width="1800" height="580" rx="40"/></clipPath><clipPath id="v"><path d="M{PLAY[1:]}Z"/></clipPath>
-<g clip-path="url(#c)"><rect width="1800" height="580" fill="{PAPEL}"/>{MANCHAS}<path class="l" pathLength="1" d="{LINEA}"/>{DETALLES}<path class="t" fill="{TINTA}" d="{lema}"/></g></svg>
+<clipPath id="c"><rect width="{ANCHO}" height="580" rx="40"/></clipPath><clipPath id="v"><path d="M{PLAY[1:]}Z"/></clipPath><linearGradient id="w" x1="0" y1="1" x2="1" y2=".2"><stop stop-color="#8A3BFF"/><stop offset=".65" stop-color="#F04CC0"/><stop offset="1" stop-color="#FF5590"/></linearGradient>
+<g clip-path="url(#c)"><rect width="{ANCHO}" height="580" fill="{PAPEL}"/>{MANCHAS}<path class="l" pathLength="1" d="{LINEA}"/>{DETALLES}<path class="t" fill="{TINTA}" d="{lema}"/></g></svg>
 """, encoding="utf-8")
 
 # Cierre: la misma línea deja un hueco para la siguiente app.

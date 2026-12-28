@@ -1,6 +1,6 @@
-<p><img src="docs/media/portada.svg" alt="Una sola línea escribe «Manu» y dibuja sus cinco apps: la capucha de Aurion, el pulso de Framelay, la pantalla de Moni, a Salo, de ACTUALISALO, y el play de cristal de Glaz. Debajo: Hago las apps que me faltan." width="100%"></p>
+<p><img src="docs/media/portada.svg" alt="Una sola línea escribe «Manu» y dibuja sus seis apps: la capucha de Aurion, el pulso de Framelay, la pantalla de Moni, a Salo, de ACTUALISALO, el play de cristal de Glaz y la F de Fastify, con forma de ola. Debajo: Hago las apps que me faltan." width="100%"></p>
 
-**Soy Manu y hago apps para Windows y Android.** Estas cinco ya se pueden descargar.
+**Soy Manu y hago apps para Windows y Android.** Estas seis ya se pueden descargar.
 
 <table>
 <tr>
@@ -12,7 +12,8 @@
 <td width="50%" valign="top"><a href="https://github.com/Manolilloo/ACTUALISALO"><img src="docs/media/actualisalo.webp" alt="ACTUALISALO: Salo, un bichito uva, junto a la lista de programas por actualizar" width="100%"></a><br><br><b><a href="https://github.com/Manolilloo/ACTUALISALO">ACTUALISALO</a></b><br>Todas las actualizaciones de tu PC, en una sola lista y con un clic.<br><br><a href="https://github.com/Manolilloo/ACTUALISALO/releases/latest">Descargar para Windows</a></td>
 </tr>
 <tr>
-<td colspan="2" valign="top"><a href="https://github.com/Manolilloo/glaz-mpv"><img src="docs/media/glaz.webp" alt="Glaz: una cápsula de cristal aparece sobre un anime, coge el color de cada escena y salta el opening" width="100%"></a><br><br><b><a href="https://github.com/Manolilloo/glaz-mpv">Glaz</a></b><br>Una interfaz de cristal para ver anime en mpv. Coge el color de la escena y desaparece cuando no la necesitas.<br><br><a href="https://github.com/Manolilloo/glaz-mpv/releases/latest/download/glaz-mpv.zip">Descargar para Windows</a></td>
+<td width="50%" valign="top"><a href="https://github.com/Manolilloo/glaz-mpv"><img src="docs/media/glaz.webp" alt="Glaz: una cápsula de cristal aparece sobre un anime, coge el color de cada escena y salta el opening" width="100%"></a><br><br><b><a href="https://github.com/Manolilloo/glaz-mpv">Glaz</a></b><br>Una interfaz de cristal para ver anime en mpv. Coge el color de la escena y desaparece cuando no la necesitas.<br><br><a href="https://github.com/Manolilloo/glaz-mpv/releases/latest/download/glaz-mpv.zip">Descargar para Windows</a></td>
+<td width="50%" valign="top"><a href="https://github.com/Manolilloo/fastify"><img src="docs/media/fastify.webp" alt="Fastify: el modo cine, con la portada y un vinilo a la izquierda y la letra iluminándose palabra por palabra a la derecha" width="100%"></a><br><br><b><a href="https://github.com/Manolilloo/fastify">Fastify</a></b><br>Tu música, gratis y sin anuncios, con la letra iluminándose palabra por palabra.<br><br><a href="https://github.com/Manolilloo/fastify/releases/latest/download/Fastify-Setup.exe">Descargar para Windows</a></td>
 </tr>
 </table>
 
